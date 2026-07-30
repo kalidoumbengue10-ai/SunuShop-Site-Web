@@ -1,0 +1,14 @@
+node_modules/
+.next/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+reports/
+artifacts/
+docs/
+*.tsbuildinfo
+
+# Ancien dépôt applicatif vide conservé localement, à ne pas embarquer dans la vitrine.
+Sunushop-/

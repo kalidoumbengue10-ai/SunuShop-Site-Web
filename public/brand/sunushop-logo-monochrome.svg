@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" role="img" aria-labelledby="title">
+  <title id="title">Logo monochrome SunuShop</title>
+  <g fill="none" stroke="#173F2E" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="136" cy="130" r="106" stroke-width="9"/>
+    <path stroke-width="13" d="M84 105h104l-8 83c-1 13-12 22-25 22h-38c-13 0-24-9-25-22l-8-83Z"/>
+    <path stroke-width="13" d="M106 111V91c0-19 13-33 30-33s30 14 30 33v20"/>
+    <path stroke-width="10" d="M114 151c12-10 32-10 44 0-7 16-20 25-39 28"/>
+  </g>
+  <path fill="#173F2E" d="m209 49 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z"/>
+  <text
+    x="278"
+    y="159"
+    fill="#173F2E"
+    font-family="Iowan Old Style, Palatino Linotype, Georgia, serif"
+    font-size="112"
+    font-weight="700"
+    letter-spacing="-6"
+  >Sunu<tspan font-style="italic">Shop</tspan></text>
+  <text
+    x="286"
+    y="204"
+    fill="#173F2E"
+    font-family="Avenir Next, Segoe UI, Arial, sans-serif"
+    font-size="18"
+    font-weight="700"
+    letter-spacing="4"
+  >LE MARCHÉ QUI NOUS RASSEMBLE</text>
+</svg>
