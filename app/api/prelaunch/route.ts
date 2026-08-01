@@ -142,7 +142,36 @@ export async function POST(request: NextRequest) {
     ...(segmentId ? { segments: [{ id: segmentId }] } : {}),
   };
 
-  const [emailResponse, contactResponse] = await Promise.all([
+  const crmIngestUrl = process.env.PRELAUNCH_CRM_INGEST_URL?.trim();
+  const crmIngestSecret = process.env.PRELAUNCH_INGEST_SECRET?.trim();
+  const crmRequest = crmIngestUrl && crmIngestSecret
+    ? fetch(crmIngestUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-sunushop-ingest-secret": crmIngestSecret,
+        },
+        body: JSON.stringify({
+          name: lead.name,
+          businessName: lead.businessName,
+          email: lead.email,
+          phone: lead.phone,
+          city: lead.city,
+          businessType: lead.businessType,
+          salesChannel: lead.salesChannel,
+          message: lead.message,
+          submittedAt: new Date().toISOString(),
+        }),
+        signal: AbortSignal.timeout(5_000),
+      }).catch((error: unknown) => {
+        console.error("La synchronisation du suivi commercial est indisponible.", {
+          cause: error instanceof Error ? error.message : "Erreur inconnue",
+        });
+        return null;
+      })
+    : Promise.resolve(null);
+
+  const [emailResponse, contactResponse, crmResponse] = await Promise.all([
     resendRequest(
       "/emails",
       apiKey,
@@ -169,10 +198,18 @@ export async function POST(request: NextRequest) {
       `prelaunch-${crypto.randomUUID()}`,
     ),
     resendRequest("/contacts", apiKey, contactPayload),
+    crmRequest,
   ]);
 
   if (!contactResponse.ok && contactResponse.status !== 409) {
     console.error("Le contact Resend n’a pas été enregistré.", await contactResponse.text());
+  }
+
+  if (crmResponse && !crmResponse.ok) {
+    console.error("La candidature n’a pas été transmise au suivi commercial.", {
+      status: crmResponse.status,
+      requestId: crmResponse.headers.get("x-request-id"),
+    });
   }
 
   if (!emailResponse.ok) {
