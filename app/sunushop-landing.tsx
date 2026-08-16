@@ -28,9 +28,12 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
-import { PrelaunchForm } from "@/components/prelaunch-form";
 import { appHref } from "./app-url";
 import { SunuShopLogo } from "./sunushop-logo";
+
+const merchantOnboardingHref = appHref(
+  "/connexion?profil=vendeur&next=/marchand&mode=inscription",
+);
 
 const navItems = [
   { href: "#services", label: "Services" },
@@ -46,9 +49,9 @@ const questions = [
       "SunuShop est en pré-lancement. Nous constituons un premier groupe de commerçants pilotes afin d’adapter l’accompagnement et le produit aux usages réels.",
   },
   {
-    question: "Que se passe-t-il après ma candidature ?",
+    question: "Comment devenir marchand sur SunuShop ?",
     answer:
-      "L’équipe étudie votre activité et vous recontacte avec les prochaines étapes. Remplir le formulaire ne crée aucun engagement payant.",
+      "Cliquez sur « Devenir marchand », créez votre compte et configurez votre boutique : catalogue, zones de livraison et moyens de paiement.",
   },
   {
     question: "Combien coûtera l’utilisation pour un marchand ?",
@@ -88,8 +91,8 @@ function Header() {
             <LogIn />
             Connexion
           </Link>
-          <Link href="#prelancement" className="ss-header__cta">
-            Rejoindre le pilote
+          <Link href={merchantOnboardingHref} className="ss-header__cta">
+            Devenir marchand
             <ArrowUpRight />
           </Link>
         </div>
@@ -125,8 +128,8 @@ function Header() {
           Se connecter
           <LogIn />
         </Link>
-        <Link href="#prelancement" className="ss-mobile-nav__cta" onClick={() => setOpen(false)}>
-          Rejoindre le pilote
+        <Link href={merchantOnboardingHref} className="ss-mobile-nav__cta" onClick={() => setOpen(false)}>
+          Devenir marchand
           <ArrowUpRight />
         </Link>
       </nav>
@@ -321,8 +324,8 @@ function Hero() {
           vérifiées, avec un prix total visible et chaque commande suivie jusqu’à la réception.
         </p>
         <div className="ss-hero__actions">
-          <Link href="#prelancement" className="ss-button ss-button--primary">
-            Rejoindre le pilote
+          <Link href={merchantOnboardingHref} className="ss-button ss-button--primary">
+            Devenir marchand
             <span><ArrowUpRight /></span>
           </Link>
           <Link href="#services" className="ss-button ss-button--secondary">
@@ -435,8 +438,8 @@ function AccessSpaces() {
       description:
         "Gère ta boutique, ton catalogue, tes stocks et les commandes reçues depuis tes réseaux.",
       details: ["Catalogue marchand", "Commandes structurées", "Zones de livraison"],
-       href: "#prelancement",
-       cta: "Rejoindre le pilote",
+       href: merchantOnboardingHref,
+       cta: "Devenir marchand",
       icon: <Store />,
     },
     {
@@ -545,7 +548,7 @@ function Services() {
               <span><b>30 jours</b><small>d’essai accompagné</small></span>
               <span><b>0 %</b><small>de commission en V1</small></span>
             </div>
-            <Link href="#prelancement">Rejoindre le pilote <ArrowUpRight /></Link>
+            <Link href={merchantOnboardingHref}>Devenir marchand <ArrowUpRight /></Link>
           </article>
 
           <article className="ss-service-card ss-service-card--tracking">
@@ -616,8 +619,8 @@ function HowItWorks() {
         ))}
       </ol>
       <div className="ss-process__actions">
-        <Link href="#prelancement" className="ss-button ss-button--primary">
-          Rejoindre le pilote
+        <Link href={merchantOnboardingHref} className="ss-button ss-button--primary">
+          Devenir marchand
           <span><ArrowUpRight /></span>
         </Link>
         <span><Clock3 /> Quelques minutes pour comprendre l’essentiel</span>
@@ -646,8 +649,8 @@ function AppShowcase() {
             <li><Check /> Commandes centralisées</li>
             <li><Check /> Statuts partagés</li>
           </ul>
-          <Link href="#prelancement" className="ss-button ss-button--sun">
-            Candidater au pilote
+          <Link href={merchantOnboardingHref} className="ss-button ss-button--sun">
+            Devenir marchand
             <span><ArrowUpRight /></span>
           </Link>
         </div>
@@ -714,22 +717,26 @@ function Questions() {
 
 function FinalCta() {
   return (
-    <section className="ss-final ss-final--prelaunch ss-shell" id="prelancement">
+    <section className="ss-final ss-shell" id="devenir-marchand">
       <div className="ss-final__copy">
         <SunuShopLogo />
-        <span className="ss-final__eyebrow">Programme pilote · Pré-lancement</span>
+        <span className="ss-final__eyebrow">Espace marchand</span>
         <h2>Votre commerce mérite un outil à sa mesure.</h2>
         <p>
-          Rejoignez les premiers commerçants accompagnés par SunuShop. Nous vous
-          recontactons pour comprendre vos usages, vos canaux de vente et vos priorités.
+          Créez votre boutique SunuShop et rejoignez les commerçants déjà
+          accompagnés : catalogue, commandes et zones de livraison en un seul endroit.
         </p>
-        <div className="ss-final__signals">
-          <span><Check /> Sans engagement</span>
-          <span><Check /> Échange avec l’équipe</span>
-          <span><Check /> Données confidentielles</span>
+        <div>
+          <Link href={merchantOnboardingHref} className="ss-button ss-button--sun">
+            Devenir marchand
+            <span><ArrowUpRight /></span>
+          </Link>
         </div>
       </div>
-      <PrelaunchForm />
+      <div className="ss-final__visual">
+        <Phone variant="merchant" />
+        <span className="ss-final__sun" aria-hidden="true" />
+      </div>
     </section>
   );
 }
